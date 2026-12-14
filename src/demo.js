@@ -9,11 +9,11 @@ const base = fakeStructured({
     const vague = /^(engineer|manager|developer|analyst)$/i.test(req.role.trim()) && !human.includes("Clarifications so far");
     return vague
       ? { isClear: false, role: req.role, location: req.location, country: "us", seniority: null, workMode: "any", assumptions: [], questions: [`Which kind of ${req.role.toLowerCase()} (e.g. software, civil, mechanical)?`, `Should "${req.location}" mean the whole region or one city?`] }
-      : { isClear: true, role: human.includes("Clarifications so far") ? `${human.match(/A: (.*)/)[1]} ${req.role}`.trim() : req.role, location: req.location, country: "us", seniority: null, workMode: "any", questions: [], assumptions: ["DEMO MODE: country fixed to 'us'."] };
+      : { isClear: true, role: human.includes("Clarifications so far") ? (human.match(/A: ([^\n]*)/)?.[1] || req.role) : req.role, location: req.location, country: /texas/i.test(req.location) ? "us" : "in", seniority: null, workMode: "any", questions: [], assumptions: ["DEMO MODE: synthetic postings; results are illustrative only."] };
   },
   search_plan: (msgs) => {
     const req = JSON.parse(msgs[1][1].match(/Request: (\{.*\})/)[1]);
-    return { titleVariants: [req.role], where: req.location, country: "us", maxDaysOld: 30, targetPostings: 100, rationale: "demo" };
+    return { titleVariants: [req.role], where: req.location, country: req.country, maxDaysOld: 30, targetPostings: 100, rationale: "demo" };
   },
   market_brief: () => ({
     summary: "[DEMO - synthetic data, not a real market] Plenty of synthetic postings from a handful of fictional employers.",

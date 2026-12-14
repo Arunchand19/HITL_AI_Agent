@@ -54,9 +54,10 @@ Requires **Node 20+** (`nvm use`).
 
 ```bash
 npm install
-cp .env.example .env   # add ANTHROPIC_API_KEY (or OPENAI_API_KEY + LLM_PROVIDER=openai) and ADZUNA_APP_ID / ADZUNA_APP_KEY
+Copy-Item .env.example .env   # PowerShell; then set GROQ_API_KEY and Adzuna credentials in .env
 ```
-Free Adzuna key: https://developer.adzuna.com/. Never commit `.env`.
+
+The default provider is Groq (`LLM_PROVIDER=groq`), using the OpenAI-compatible endpoint. Set your own `GROQ_API_KEY` in the ignored local `.env`; do not commit credentials. For real job data, also add `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` (free keys: https://developer.adzuna.com/). To use another provider, set `LLM_PROVIDER=openai` with `OPENAI_API_KEY`, or `LLM_PROVIDER=anthropic` with `ANTHROPIC_API_KEY`.
 
 ## Run
 
@@ -64,10 +65,12 @@ Free Adzuna key: https://developer.adzuna.com/. Never commit `.env`.
 npm start                                   # interactive CLI
 npm start -- --role "Data Analyst" --location Bangalore --approve-plan
 npm run web                                 # UI at http://localhost:3000
-npm run samples                             # regenerates samples/ with the real APIs
-npm test                                    # 28 offline tests: unit + fakes + real LangChain/HTTP stack against local mock servers
+npm run samples                             # regenerates two offline, synthetic sample runs
+npm test                                    # offline tests: unit + fakes + real LangChain/HTTP stack against local mock servers
 ```
 Output (`outputs/<run>/brief.json`, `brief.md`, `questions.json`) is also printed.
+
+`samples/` includes two sample runs: a clear request with no questions and an ambiguous request that pauses and records its clarifying questions and answers. Each includes JSON and Markdown briefs. Samples use synthetic demo data and are explicitly labeled; they are not live market findings.
 
 ## How the brief stays honest
 
@@ -105,7 +108,7 @@ servers via `LLM_BASE_URL` / `ADZUNA_BASE_URL`. Not verifiable offline: real mod
 
 1. Push the repo to GitHub (`.env` is git-ignored).
 2. Render dashboard → **New → Blueprint** → select the repo; `render.yaml` configures the service (Node 20, `npm ci`, `npm run web`, health check `/healthz`).
-3. When prompted, enter `ANTHROPIC_API_KEY`, `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` (stored as secrets, not in the repo).
+3. When prompted, enter `GROQ_API_KEY`, `ADZUNA_APP_ID`, and `ADZUNA_APP_KEY` (stored as secrets, not in the repo).
 4. Open the generated `https://<name>.onrender.com` URL.
 
 Notes: the free plan sleeps when idle (first request is slow) and runs a single instance, which matters because paused runs live in

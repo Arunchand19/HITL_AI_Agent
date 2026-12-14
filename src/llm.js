@@ -4,12 +4,19 @@ const originalWarn = console.warn;
 console.warn = (...a) => (String(a[0]).startsWith("Anthropic structured output relies on forced tool calling") ? undefined : originalWarn(...a));
 
 async function makeChatModel(model, cfg) {
-  if (cfg.provider === "openai") {
+  if (cfg.provider === "openai" || cfg.provider === "groq") {
     const { ChatOpenAI } = await import("@langchain/openai");
-    return new ChatOpenAI({ model, configuration: cfg.llmBaseUrl ? { baseURL: cfg.llmBaseUrl } : undefined });
+    return new ChatOpenAI({
+      model,
+      apiKey: cfg.llmApiKey,
+      configuration: cfg.llmBaseUrl ? { baseURL: cfg.llmBaseUrl } : undefined,
+    });
   }
-  const { ChatAnthropic } = await import("@langchain/anthropic");
-  return new ChatAnthropic({ model, maxTokens: 16000, ...(cfg.llmBaseUrl ? { anthropicApiUrl: cfg.llmBaseUrl } : {}) });
+  if (cfg.provider === "anthropic") {
+    const { ChatAnthropic } = await import("@langchain/anthropic");
+    return new ChatAnthropic({ model, apiKey: cfg.llmApiKey, maxTokens: 16000, ...(cfg.llmBaseUrl ? { anthropicApiUrl: cfg.llmBaseUrl } : {}) });
+  }
+  throw new Error(`Unsupported LLM_PROVIDER "${cfg.provider}". Use "groq", "openai", or "anthropic".`);
 }
 
 export async function createLLM(cfg = config) {
@@ -18,7 +25,8 @@ export async function createLLM(cfg = config) {
 
   async function attempt(model, name, schema, messages) {
     const nudged = [...messages, ["human", `Return your answer by calling the "${name}" tool exactly once.`]];
-    return model.withStructuredOutput(schema, { name }).invoke(nudged);
+    const options = cfg.provider === "groq" ? { name, method: "functionCalling" } : { name };
+    return model.withStructuredOutput(schema, options).invoke(nudged);
   }
 
   return {

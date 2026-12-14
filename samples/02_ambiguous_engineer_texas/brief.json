@@ -1,0 +1,172 @@
+{
+  "request": {
+    "role": "Software Engineer",
+    "location": "Texas",
+    "country": "us",
+    "seniority": null,
+    "workMode": "any"
+  },
+  "summary": "[DEMO - synthetic data, not a real market] Plenty of synthetic postings from a handful of fictional employers.",
+  "insights": [
+    {
+      "statement": "Demand looks steady across the synthetic postings.",
+      "basis": "demand",
+      "postingCount": 7,
+      "confidence": "Low",
+      "justification": "demo"
+    },
+    {
+      "statement": "Roughly half of the synthetic postings disclose pay.",
+      "basis": "compensation",
+      "postingCount": 3,
+      "confidence": "Low",
+      "justification": "demo"
+    }
+  ],
+  "recommendations": {
+    "suggestedTitle": "Demo Role",
+    "salaryBand": null,
+    "topSkills": [
+      {
+        "skill": "PostgreSQL",
+        "postings": 7,
+        "share": 1
+      },
+      {
+        "skill": "Power BI",
+        "postings": 7,
+        "share": 1
+      },
+      {
+        "skill": "SQL",
+        "postings": 7,
+        "share": 1
+      }
+    ]
+  },
+  "hiringOutlook": {
+    "rating": "Competitive",
+    "reason": "Demo mode: placeholder reasoning."
+  },
+  "metrics": {
+    "demand": {
+      "postings": 7,
+      "employersCount": 7,
+      "medianAgeDays": 3,
+      "shareLast7Days": 1,
+      "shareLast30Days": 1,
+      "topEmployers": [
+        {
+          "employer": "Company 0",
+          "postings": 1
+        },
+        {
+          "employer": "Company 1",
+          "postings": 1
+        },
+        {
+          "employer": "Company 2",
+          "postings": 1
+        },
+        {
+          "employer": "Company 3",
+          "postings": 1
+        },
+        {
+          "employer": "Company 4",
+          "postings": 1
+        },
+        {
+          "employer": "Company 5",
+          "postings": 1
+        },
+        {
+          "employer": "Company 6",
+          "postings": 1
+        }
+      ]
+    },
+    "compensation": {
+      "currency": "USD",
+      "period": "annual",
+      "disclosedCount": 3,
+      "disclosedShare": 0.42857142857142855,
+      "predictedExcluded": 0,
+      "unusableExcluded": 0,
+      "convertedToAnnual": 0,
+      "median": 753000,
+      "p25": 752000,
+      "p75": 754000,
+      "min": 751000,
+      "max": 755000,
+      "evidenceIds": [
+        "1001",
+        "1003",
+        "1005"
+      ]
+    },
+    "skills": {
+      "postingsWithExtraction": 7,
+      "top": [
+        {
+          "skill": "PostgreSQL",
+          "postings": 7,
+          "share": 1,
+          "evidenceIds": [
+            "1000",
+            "1001",
+            "1002"
+          ]
+        },
+        {
+          "skill": "Power BI",
+          "postings": 7,
+          "share": 1,
+          "evidenceIds": [
+            "1000",
+            "1001",
+            "1002"
+          ]
+        },
+        {
+          "skill": "SQL",
+          "postings": 7,
+          "share": 1,
+          "evidenceIds": [
+            "1000",
+            "1001",
+            "1002"
+          ]
+        }
+      ]
+    }
+  },
+  "runNotes": {
+    "clarifications": [
+      {
+        "question": "Which kind of engineer (e.g. software, civil, mechanical)?",
+        "answer": "Software Engineer"
+      },
+      {
+        "question": "Should \"Texas\" mean the whole region or one city?",
+        "answer": "The whole state of Texas"
+      }
+    ],
+    "postings": {
+      "fetchedUnique": 7,
+      "titleRelevant": 7,
+      "analysed": 7,
+      "llmRejected": 0
+    },
+    "batches": 1,
+    "searchCalls": 6,
+    "broadeningAttempts": 0,
+    "assumptions": [
+      "DEMO MODE: synthetic postings; results are illustrative only."
+    ],
+    "warnings": [
+      "SAMPLE ONLY: generated offline with synthetic demo postings; not live job-market data."
+    ]
+  },
+  "generatedAt": "2026-12-14T14:46:49.305Z"
+}

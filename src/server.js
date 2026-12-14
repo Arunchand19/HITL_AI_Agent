@@ -2,6 +2,7 @@ import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createAgent, newThreadId, step } from "./runner.js";
+import { config } from "./config.js";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -10,8 +11,7 @@ app.use(express.static(path.join(path.dirname(fileURLToPath(import.meta.url)), "
 
 const demo = process.env.DEMO === "1";
 if (!demo) {
-  const llmKey = process.env.LLM_PROVIDER === "openai" ? process.env.OPENAI_API_KEY : process.env.ANTHROPIC_API_KEY;
-  const missing = [["LLM API key", llmKey], ["ADZUNA_APP_ID", process.env.ADZUNA_APP_ID], ["ADZUNA_APP_KEY", process.env.ADZUNA_APP_KEY]].filter(([, v]) => !v).map(([k]) => k);
+  const missing = [[config.llmApiKeyName, config.llmApiKey], ["ADZUNA_APP_ID", config.adzunaAppId], ["ADZUNA_APP_KEY", config.adzunaAppKey]].filter(([, v]) => !v).map(([k]) => k);
   if (missing.length) {
     console.error(`Missing configuration: ${missing.join(", ")}`);
     process.exit(1);

@@ -1,14 +1,8 @@
 # Sample runs
 
-Generate the two required runs with real keys configured in `.env`:
+Two reproducible sample runs are included:
 
-```bash
-npm run samples
-```
+* `01_clear_data_analyst_bangalore/`: clear request; no clarifying questions.
+* `02_ambiguous_engineer_texas/`: ambiguous request; pauses for clarification and records the questions and answers.
 
-This writes (each with `brief.json`, `brief.md`, `questions.json`):
-
-* `01_clear_data_analyst_bangalore/` - "Data Analyst, Bangalore": goes straight through, no questions.
-* `02_ambiguous_engineer_texas/` - "Engineer, Texas": triggers the clarifying pause; scripted answers are in `scripts/run-samples.js`.
-
-Commit the generated files. They are intentionally not pre-filled: sample output must come from real postings, not fixtures.
+Each folder contains `brief.json`, `brief.md`, and `questions.json`. These are generated offline by `npm run samples` using synthetic demo postings, not live job-market data. The brief and run notes label them accordingly. Real API runs require credentials configured in `.env`.

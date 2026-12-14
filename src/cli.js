@@ -14,7 +14,7 @@ if (args.help) {
   process.exit(0);
 }
 
-const missing = [["ANTHROPIC_API_KEY or OPENAI_API_KEY", config.provider === "openai" ? process.env.OPENAI_API_KEY : process.env.ANTHROPIC_API_KEY], ["ADZUNA_APP_ID", config.adzunaAppId], ["ADZUNA_APP_KEY", config.adzunaAppKey]].filter(([, v]) => !v).map(([k]) => k);
+const missing = [[config.llmApiKeyName, config.llmApiKey], ["ADZUNA_APP_ID", config.adzunaAppId], ["ADZUNA_APP_KEY", config.adzunaAppKey]].filter(([, v]) => !v).map(([k]) => k);
 if (missing.length) {
   console.error(`Missing configuration: ${missing.join(", ")}. Copy .env.example to .env and fill it in.`);
   process.exit(1);

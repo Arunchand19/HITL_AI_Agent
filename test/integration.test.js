@@ -1,6 +1,9 @@
 import { test, before, after } from "node:test";
+import http from "node:http";
 import assert from "node:assert/strict";
+import { z } from "zod";
 import { config } from "../src/config.js";
+import { createLLM } from "../src/llm.js";
 import { createAgent, newThreadId, step } from "../src/runner.js";
 import { startMockAdzuna, startMockAnthropic } from "./mockservers.js";
 
@@ -54,4 +57,47 @@ test("requests sent to the model are well-formed", async () => {
   assert.ok(fetchReq.body.system);
   const tool = fetchReq.body.tools.find((t) => t.name === "search_jobs");
   assert.ok(tool.input_schema.properties.country.enum.includes("in"));
+});
+
+test("Groq uses its OpenAI-compatible endpoint and API key", async () => {
+  const requests = [];
+  const server = http.createServer(async (req, res) => {
+    let data = "";
+    for await (const chunk of req) data += chunk;
+    requests.push({ url: req.url, headers: req.headers, body: JSON.parse(data) });
+    res.writeHead(200, { "content-type": "application/json" });
+    res.end(JSON.stringify({
+      id: "chatcmpl-test",
+      object: "chat.completion",
+      created: 1,
+      model: "test-groq-model",
+      choices: [{
+        index: 0,
+        message: {
+          role: "assistant",
+          content: null,
+          tool_calls: [{ id: "call_test", type: "function", function: { name: "sample_output", arguments: JSON.stringify({ result: "ok" }) } }],
+        },
+        finish_reason: "tool_calls",
+      }],
+      usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 },
+    }));
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  try {
+    const llm = await createLLM({
+      provider: "groq",
+      model: "test-groq-model",
+      fallbackModel: null,
+      llmApiKey: "test-groq-key",
+      llmBaseUrl: `http://127.0.0.1:${server.address().port}/v1`,
+    });
+    const result = await llm.structured("sample_output", z.object({ result: z.string() }), [["human", "test"]]);
+    assert.deepEqual(result, { result: "ok" });
+    assert.equal(requests[0].url, "/v1/chat/completions");
+    assert.equal(requests[0].headers.authorization, "Bearer test-groq-key");
+    assert.equal(requests[0].body.model, "test-groq-model");
+  } finally {
+    await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+  }
 });
