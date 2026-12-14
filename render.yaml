@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: talent-market-scout
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm run web
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: LLM_PROVIDER
+        value: anthropic
+      - key: LLM_MODEL
+        value: claude-sonnet-5-5
+      - key: FALLBACK_MODEL
+        value: claude-haiku-5-5
+      - key: RUNS_PER_HOUR_PER_IP
+        value: 10
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ADZUNA_APP_ID
+        sync: false
+      - key: ADZUNA_APP_KEY
+        sync: false
